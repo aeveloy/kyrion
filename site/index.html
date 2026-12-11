@@ -4,196 +4,185 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kyrion: host a Minecraft server on your own PC</title>
-    <meta name="description" content="Kyrion is a free, open source Windows app for hosting Minecraft Java servers on your own PC. It installs Java, downloads the server and gives you one window to run it." />
+    <meta name="description" content="Kyrion is a free, open source Windows app that sets up and runs a Minecraft Java server on your own computer." />
     <meta name="theme-color" content="#0D1117" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <meta property="og:title" content="Kyrion" />
     <meta property="og:description" content="Host a Minecraft server on your own PC. Free and open source." />
     <meta property="og:type" content="website" />
+    <link rel="preload" href="fonts/monocraft-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="nav">
-      <a class="brand" href="#top" aria-label="Kyrion home">
-        <img src="icon.svg" alt="" width="32" height="32" />
-        <span>Kyrion</span>
-      </a>
+    <header class="top">
+      <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32" />Kyrion</a>
       <nav aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/aeveloy/kyrion">GitHub</a>
+        <a href="#steps">What it does</a>
+        <a href="#limits">Limits</a>
+        <a href="https://github.com/aeveloy/kyrion">Source</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
-        <div class="hero-text">
-          <p class="eyebrow">Free and open source, for Windows</p>
+        <div class="hero-copy">
           <h1>Host a Minecraft server on your own PC.</h1>
-          <p class="lead">Kyrion installs Java, downloads the server you pick and gives you one window to run it. Pick a type, pick a version, press Create.</p>
-          <div class="cta">
-            <a id="download" class="btn btn-primary" href="https://github.com/aeveloy/kyrion/releases/latest">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span id="download-label">Download for Windows</span>
-            </a>
-            <a class="btn" href="https://github.com/aeveloy/kyrion">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
-              View on GitHub
-            </a>
+          <p class="lead">Kyrion is a free Windows app that sets up a Minecraft Java server on your computer and runs it from one window. You pick the type and version. It fetches Java and the server files.</p>
+          <div class="actions">
+            <a id="download" class="btn btn-main" href="https://github.com/aeveloy/kyrion/releases/latest"><span id="download-label">Download for Windows</span></a>
+            <a class="btn" href="https://github.com/aeveloy/kyrion">Source on GitHub</a>
           </div>
-          <p id="download-meta" class="meta">Windows 10 or 11, 64-bit.</p>
-          <p class="meta">The installer isn't code-signed yet. If SmartScreen warns you, choose More info, then Run anyway.</p>
+          <p id="download-meta" class="note">Windows 10 or 11, 64-bit. The installer isn't code-signed yet, so SmartScreen will warn you. Choose More info, then Run anyway.</p>
         </div>
 
-        <div class="hero-art" aria-hidden="true">
-          <div class="window">
-            <div class="window-bar">
-              <img src="icon.svg" alt="" width="22" height="22" />
-              <b>Friends SMP</b>
-              <span class="pill"><i class="dot"></i> 3 / 20 players</span>
-              <span class="stop">Stop Server</span>
+        <div class="list" role="img" aria-label="A Minecraft multiplayer server list with one server online and one offline">
+          <div class="row row-picked">
+            <img class="srv-icon" src="icon.svg" alt="" width="64" height="64" />
+            <div class="srv-text">
+              <p class="srv-name">Friends SMP</p>
+              <p class="motd"><span class="g">Come build with us</span></p>
+              <p class="motd"><span class="gr">Fabric 1.21.11, 12 mods</span></p>
             </div>
-            <div class="console">
-              <p><em class="lvl">INFO</em> Done (4.2s)! For help, type "help"</p>
-              <p><em class="lvl">INFO</em> Steve joined the game</p>
-              <p><em class="lvl">INFO</em> &lt;Steve&gt; anyone want to see my base?</p>
-              <p><em class="lvl warn">WARN</em> Can't keep up! Is the server overloaded?</p>
-              <p><em class="lvl">INFO</em> Alex joined the game</p>
-            </div>
-            <div class="stats">
-              <div><small>RAM</small>2.1 / 4 GB</div>
-              <div><small>TPS</small><span class="ok">20.0</span></div>
-              <div><small>Ping</small>3 ms</div>
+            <div class="srv-side">
+              <p class="count">3/20</p>
+              <p class="bars"><i></i><i></i><i></i><i></i><i></i></p>
             </div>
           </div>
-          <img class="kubo" src="icon.svg" alt="" width="120" height="120" />
+          <div class="row row-off">
+            <img class="srv-icon" src="icon.svg" alt="" width="64" height="64" />
+            <div class="srv-text">
+              <p class="srv-name">Old survival world</p>
+              <p class="motd"><span class="r">Can't connect to server</span></p>
+            </div>
+            <div class="srv-side">
+              <p class="bars off"><i></i><i></i><i></i><i></i><i></i></p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="strip" aria-label="Supported server types">
-        <p>Runs</p>
-        <ul>
-          <li><img src="logos/fabric.png" alt="" /> Fabric</li>
-          <li><img src="logos/forge.jpg" alt="" /> Forge</li>
-          <li><img src="logos/neoforge.png" alt="" /> NeoForge</li>
-          <li><img src="logos/paper.png" alt="" /> Paper</li>
-          <li><img src="logos/purpur.png" alt="" /> Purpur</li>
-          <li><img src="logos/spigot.png" alt="" /> Spigot</li>
-          <li><img src="logos/bukkit.svg" alt="" /> CraftBukkit</li>
-          <li><img src="logos/sponge.png" alt="" /> Sponge</li>
-        </ul>
-      </section>
-
-      <section id="features" class="section">
-        <h2>Everything a home server needs</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Eight server types</h3>
-            <p>Fabric, Forge, NeoForge, Paper, Purpur, Spigot, CraftBukkit and Sponge, for any Minecraft version they support.</p>
-          </article>
-          <article class="card">
-            <h3>Java sorted for you</h3>
-            <p>Kyrion looks for Java on your PC and downloads the right Eclipse Temurin build when a version needs one.</p>
-          </article>
-          <article class="card">
-            <h3>Port check first</h3>
-            <p>Before you create a server, Kyrion tests from the internet whether friends can reach your port. If they can't, it links a guide.</p>
-          </article>
-          <article class="card">
-            <h3>Settings without a text editor</h3>
-            <p>Toggles and sliders for server.properties, a MOTD editor with a live preview, a server icon picker and a RAM selector.</p>
-          </article>
-          <article class="card">
-            <h3>Live console and stats</h3>
-            <p>A colored console with search and command history, plus RAM, disk, TPS and ping at a glance.</p>
-          </article>
-          <article class="card">
-            <h3>Mods and plugins</h3>
-            <p>Search Modrinth for your loader and version and install in one click, or paste a Modrinth link.</p>
-          </article>
-          <article class="card">
-            <h3>Players and backups</h3>
-            <p>Manage ops, the whitelist and bans. Back up and restore your world, on a schedule if you like, and import a Bedrock .mcworld.</p>
-          </article>
-          <article class="card">
-            <h3>Invites and schedules</h3>
-            <p>Copy a ready-made invite for friends. Restart after a crash or every day at a set time.</p>
-          </article>
-          <article class="card">
-            <h3>Kubo</h3>
-            <p>A small green cube lives in the corner. It sleeps while the server is off and breaks into a sweat when memory runs low.</p>
-          </article>
+      <section id="steps" class="band">
+        <div class="split">
+          <div class="side">
+            <h2>What happens when you press Create</h2>
+            <p>Four things run in this order. Each one tells you what it is doing.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="n">1</span>
+              <div>
+                <h3>It checks your port</h3>
+                <p>Kyrion opens your server port (25565 unless you change it) for a moment and asks <code>ifconfig.co</code> whether it can reach your public IP. If it can't, Create stays locked and a button opens a port forwarding video guide.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">2</span>
+              <div>
+                <h3>It finds the right Java</h3>
+                <p>Old Minecraft versions need Java 8, newer ones need 17, 21 or 25. Kyrion checks what's on your PC and downloads the missing Eclipse Temurin build into its own folder, so nothing touches your system Java.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">3</span>
+              <div>
+                <h3>It downloads the server</h3>
+                <p>Paper, Purpur, Fabric, Forge, NeoForge and Sponge come from their own download services. Spigot and CraftBukkit are built on your PC with the official BuildTools, which takes a few minutes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">4</span>
+              <div>
+                <h3>It writes the config</h3>
+                <p>You tick the Minecraft EULA box and Kyrion writes <code>eula.txt</code>, <code>server.properties</code> from your choices, a 64x64 <code>server-icon.png</code> and a <code>start.bat</code>. Then the dashboard opens.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section id="how" class="section">
-        <h2>From download to playing</h2>
-        <ol class="steps">
-          <li>
-            <span class="num">1</span>
-            <h3>Install Kyrion</h3>
-            <p>Run the installer. On first launch Kyrion checks for Java and offers to download what's missing.</p>
-          </li>
-          <li>
-            <span class="num">2</span>
-            <h3>Forward your port</h3>
-            <p>Open port 25565 on your router. Kyrion can't do this for you, but it checks the result and links a video guide.</p>
-          </li>
-          <li>
-            <span class="num">3</span>
-            <h3>Create and start</h3>
-            <p>Choose a type and version, set a name and memory, accept the Minecraft EULA and press Create. Then send friends the invite.</p>
-          </li>
-        </ol>
+      <section class="band">
+        <h2>Once it's running</h2>
+        <dl class="defs">
+          <div>
+            <dt>Setting up</dt>
+            <dd>A four-step wizard with a RAM picker capped below your PC's memory and a MOTD editor that previews in the Minecraft font. Already have a server folder? Add it and Kyrion works out the type, version and launch file.</dd>
+          </div>
+          <div>
+            <dt>Watching it</dt>
+            <dd>The console colors INFO, WARN and ERROR lines, searches, and remembers your commands. RAM, disk space, TPS and ping update live. If the server crashes, Kyrion restarts it, up to three times in ten minutes.</dd>
+          </div>
+          <div>
+            <dt>Mods and plugins</dt>
+            <dd>Search Modrinth for your loader and Minecraft version and install a file into <code>mods</code> or <code>plugins</code> with one click, or paste a Modrinth link. A file manager with an editor covers everything else in the folder.</dd>
+          </div>
+          <div>
+            <dt>Players</dt>
+            <dd>Ops, whitelist and bans each get a list with player heads. Kick and whisper work from the online list. The Invite button copies the address, version and mod list for your friends.</dd>
+          </div>
+          <div>
+            <dt>Backups and upgrades</dt>
+            <dd>Zip the world by hand or on a timer, and restore from the list once the server is stopped. Changing the Minecraft version makes a backup first and puts the old jar back if the upgrade fails. You can also import a Bedrock <code>.mcworld</code>, which Chunker converts to a Java world.</dd>
+          </div>
+        </dl>
       </section>
 
-      <section id="faq" class="section narrow">
-        <h2>Questions</h2>
-        <details>
-          <summary>Is it really free?</summary>
-          <p>Yes. Kyrion is MIT licensed with no accounts, ads or tracking. The code is on GitHub.</p>
-        </details>
-        <details>
-          <summary>Why does Windows warn me about the installer?</summary>
-          <p>Code-signing certificates cost money and Kyrion doesn't have one yet. You can read the source and build the installer yourself if you prefer.</p>
-        </details>
-        <details>
-          <summary>Do my friends need Kyrion?</summary>
-          <p>No. They join with regular Minecraft Java Edition. For a modded server they need the same loader and mods.</p>
-        </details>
-        <details>
-          <summary>Does it work without port forwarding?</summary>
-          <p>Only for players on your own network. Friends elsewhere need the port forwarded. Some internet providers block incoming connections completely (CGNAT), and then you'd need to ask your provider.</p>
-        </details>
-        <details>
-          <summary>Can it host Bedrock servers?</summary>
-          <p>No, Kyrion runs Java Edition servers. It can convert a Bedrock .mcworld into a Java world, with some blocks and items changed along the way.</p>
-        </details>
-        <details>
-          <summary>Does the server stay online when my PC is off?</summary>
-          <p>No. The server runs on your PC, so it stops when the PC sleeps or shuts down. Kyrion has a Keep PC Awake switch for the time friends are playing.</p>
-        </details>
-        <details>
-          <summary>Is Kyrion made by Mojang?</summary>
-          <p>No. Minecraft belongs to Mojang and Microsoft, and the server software logos belong to their projects. Kyrion is an independent project.</p>
-        </details>
+      <section class="band">
+        <h2>Server types</h2>
+        <table class="types">
+          <tbody>
+            <tr class="group"><th colspan="3" scope="colgroup">Mods</th></tr>
+            <tr><th scope="row"><img src="logos/fabric.png" alt="" />Fabric</th><td>Light and quick to update, popular for performance mods.</td></tr>
+            <tr><th scope="row"><img src="logos/forge.jpg" alt="" />Forge</th><td>The long-running modding platform, with the largest back catalogue.</td></tr>
+            <tr><th scope="row"><img src="logos/neoforge.png" alt="" />NeoForge</th><td>A fork of Forge, run by a separate team.</td></tr>
+            <tr class="group"><th colspan="3" scope="colgroup">Plugins</th></tr>
+            <tr><th scope="row"><img src="logos/paper.png" alt="" />Paper</th><td>A faster Spigot fork. The usual pick for a friends server.</td></tr>
+            <tr><th scope="row"><img src="logos/purpur.png" alt="" />Purpur</th><td>Paper with extra gameplay settings.</td></tr>
+            <tr><th scope="row"><img src="logos/spigot.png" alt="" />Spigot</th><td>Built on your PC with BuildTools.</td></tr>
+            <tr><th scope="row"><img src="logos/bukkit.svg" alt="" />CraftBukkit</th><td>The original plugin server, also built with BuildTools.</td></tr>
+            <tr><th scope="row"><img src="logos/sponge.png" alt="" />Sponge</th><td>Its own plugin API, separate from Bukkit plugins.</td></tr>
+          </tbody>
+        </table>
       </section>
 
-      <section class="final">
-        <h2>Ready when you are</h2>
-        <a id="download-bottom" class="btn btn-primary" href="https://github.com/aeveloy/kyrion/releases/latest">Download for Windows</a>
+      <section id="limits" class="band">
+        <div class="split">
+          <div class="side">
+            <h2>What it can't do</h2>
+          </div>
+          <div class="prose">
+            <p>Kyrion can't change your router. You forward the port yourself, and Kyrion tests the result. Some internet providers don't allow incoming connections at all (CGNAT). In that case only your provider can help.</p>
+            <p>The server runs on your PC, so it stops when the PC sleeps or shuts down. A Keep PC Awake switch holds off sleep while the server is on. Kyrion asks before it closes with a server running.</p>
+            <p>One server runs at a time. You can create as many as you like and switch between them.</p>
+            <p>It runs Java Edition servers only, on Windows 10 or 11 (64-bit). The .mcworld import is new and some blocks and items change in the conversion, so keep the original file.</p>
+            <p>The installer is unsigned because a code-signing certificate costs money. If you don't trust the download, read the source and build it yourself.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="split">
+          <div class="side">
+            <h2>What it connects to</h2>
+          </div>
+          <div class="prose">
+            <p>No account, no ads, no telemetry. Kyrion only reaches out when a feature needs it: Adoptium for Java, Mojang and the server projects for files and version lists, Modrinth for mods, <code>ifconfig.co</code> and <code>api.ipify.org</code> for the port check and your public IP, Minotar for player heads, and GitHub once for the Chunker converter.</p>
+            <p>The <a href="https://github.com/aeveloy/kyrion#network-use">README</a> has the full list.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="get" class="get">
+        <div>
+          <h2>Get Kyrion</h2>
+          <p id="latest-line">Free under the MIT license. The newest installer is on the releases page.</p>
+        </div>
+        <a id="download-bottom" class="btn btn-main" href="https://github.com/aeveloy/kyrion/releases/latest">Download for Windows</a>
       </section>
     </main>
 
     <footer>
-      <p>Kyrion is open source under the <a href="https://github.com/aeveloy/kyrion/blob/main/LICENSE">MIT license</a>.</p>
-      <p>
-        <a href="https://github.com/aeveloy/kyrion">Source</a> ·
-        <a href="https://github.com/aeveloy/kyrion/releases">All releases</a> ·
-        <a href="https://github.com/aeveloy/kyrion/issues">Report a problem</a>
-      </p>
-      <p class="fine">Not affiliated with Mojang or Microsoft. Project logos belong to their owners.</p>
+      <p>Open source under the <a href="https://github.com/aeveloy/kyrion/blob/main/LICENSE">MIT license</a>. <a href="https://github.com/aeveloy/kyrion">Source</a>, <a href="https://github.com/aeveloy/kyrion/releases">all releases</a>, <a href="https://github.com/aeveloy/kyrion/issues">report a problem</a>.</p>
+      <p>Minecraft belongs to Mojang and Microsoft, and Kyrion isn't affiliated with either. The server project logos belong to their projects.</p>
     </footer>
 
     <script src="app.js"></script>
